@@ -1,0 +1,10 @@
+rootProject.name = 'pizza-microservices-hex'
+
+include 'discovery-server-ms'
+include 'api-gateway-ms'
+include 'auth-users-ms'
+include 'catalog-pizzas-ms'
+include 'cart-order-ms'
+include 'payments-ms'
+include 'delivery-ms'
+include 'notifications-ms'

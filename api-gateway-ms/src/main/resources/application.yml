@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway-ms
+
+  cloud:
+    gateway:
+      routes:
+        - id: auth-users
+          uri: lb://auth-users-ms
+          predicates:
+            - Path=/auth/**
+        - id: catalog-pizzas
+          uri: lb://catalog-pizzas-ms
+          predicates:
+            - Path=/pizzas/**
+        - id: cart-order
+          uri: lb://cart-order-ms
+          predicates:
+            - Path=/orders/**
+        - id: payments
+          uri: lb://payments-ms
+          predicates:
+            - Path=/payments/**
+        - id: delivery
+          uri: lb://delivery-ms
+          predicates:
+            - Path=/delivery/**
+        - id: notifications
+          uri: lb://notifications-ms
+          predicates:
+            - Path=/notifications/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
